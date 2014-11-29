@@ -1,5 +1,9 @@
 libvhdi is a library to access the Virtual Hard Disk (VHD) image format.
 
+Project information:
+* Status: alpha
+* Licence: LGPLv3+
+
 Read supported formats:
 * VHD version 1
 
@@ -11,12 +15,13 @@ Supported image types:
 
 Work in progress:
 * Dokan library support
+* Thread-safety in file API functions
 
 Planned:
-* Multi-threading support
 * Python 3 support
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libvhdi/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSY250RjRzRXQ0bDg/)
+* [Downloads](https://github.com/libyal/libvhdi/releases)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSY250RjRzRXQ0bDg/)
 
