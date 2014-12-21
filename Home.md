@@ -1,26 +1,29 @@
 libvhdi is a library to access the Virtual Hard Disk (VHD) image format.
 
 Project information:
+
 * Status: alpha
 * Licence: LGPLv3+
 
 Read supported formats:
+
 * VHD version 1
 
 Supported image types:
+
 * Fixed-size hard disk image
 * Dynamic-size (or sparse) hard disk image
 * Differential (or differencing) hard disk image
   * Note that an undo disk image (.vud) is also a differential image
 
 Work in progress:
+
 * Dokan library support
+* Python 3 support
 * Thread-safety in file API functions
 
-Planned:
-* Python 3 support
-
 For more information see:
+
 * [How to build from source](https://github.com/libyal/libvhdi/wiki/Building)
 * [Downloads](https://github.com/libyal/libvhdi/releases)
 * [Documentation](https://googledrive.com/host/0B3fBvzttpiiSY250RjRzRXQ0bDg/)

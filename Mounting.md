@@ -2,6 +2,7 @@
 To mount a VHD image you can use vhdimount.
 
 There is support for the following back-ends:
+
 * Dokan library
 * fuse
 * OSXFuse
@@ -11,7 +12,7 @@ To build vhdimount see [Building](https://github.com/libyal/libvhdi/wiki/Buildin
 # Mounting
 To mount a VHD image:
 ```
-vhdimountNone image.vhd /mnt/vhdiimage/
+vhdimount image.vhd /mnt/vhdiimage/
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the VHDI image.
@@ -43,13 +44,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vhdimount -X option:
 ```
-vhdimount -X allow_rootNone image.vhd /mnt/vhdiimage/
+vhdimount -X allow_root image.vhd /mnt/vhdiimage/
 ```
 
 ## Windows
 To mount a VHD image on Windows:
 ```
-vhdimountNone image.vhd x:
+vhdimount image.vhd x:
 ```
 
 At the moment the vhdimount keeps a hold on the console.
@@ -83,12 +84,14 @@ Building:
 ```
 
 On Mac OS X:
+
 * make sure that you only have OSXFuse installed and not another variant, like MacFuse, besides it.
 * try adding the C pre processor flags that set the fuse API version, e.g.
 
 ```
 CPPFLAGS=-DFUSE_USE_VERSION=26 ./configure
 ```
+
 * if all else fails; file a support issue and attach config.log
 
 On Ubuntu:
