@@ -26,5 +26,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libvhdi/wiki/Building)
 * [Downloads](https://github.com/libyal/libvhdi/releases)
-* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSY250RjRzRXQ0bDg/)
+* [Documentation](https://github.com/libyal/libvhdi/tree/master/documentation)
 
