@@ -1,5 +1,5 @@
 # Introduction
-To mount a VHD image you can use vhdimount.
+To mount a Virtual Hard Disk (VHD) image file you can use vhdimount.
 
 There is support for the following back-ends:
 
@@ -12,12 +12,12 @@ To build vhdimount see [Building](https://github.com/libyal/libvhdi/wiki/Buildin
 # Mounting
 To mount a VHD image:
 ```
-vhdimount image.vhd /mnt/vhdiimage/
+vhdimount image.vhd /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the VHDI image.
 ```
-/mnt/vhdiimage/vhdi1
+/mnt/fuse/vhdi1
 ```
 
 If you get the error:
@@ -28,7 +28,21 @@ No sub system to mount VHDI.
 That means fuse was not detected when building the vhditools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/vhdiimage/ not accessible as root
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/vhdi1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/vhdi1
+```
+
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a VHD image is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -44,7 +58,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vhdimount -X option:
 ```
-vhdimount -X allow_root image.vhd /mnt/vhdiimage/
+vhdimount -X allow_root image.vhd /mnt/fuse
 ```
 
 ## Windows
@@ -61,14 +75,14 @@ X:\VHDI1
 ```
 
 # Unmounting
-You can unmount /mnt/vhdiimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/vhdiimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/vhdiimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
