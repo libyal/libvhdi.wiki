@@ -1,4 +1,4 @@
-libvhdi is a library to access the Virtual Hard Disk (VHD) image format.
+libvhdi is a library to access the Virtual Hard Disk image format.
 
 Project information:
 
@@ -7,7 +7,8 @@ Project information:
 
 Read supported formats:
 
-* VHD version 1
+* Virtual Hard Disk version 1 (VHD)
+* Virtual Hard Disk version 2 (VHDX)
 
 Supported image types:
 
@@ -16,14 +17,9 @@ Supported image types:
 * Differential (or differencing) hard disk image
   * Note that an undo disk image (.vud) is also a differential image
 
-Work in progress:
-
-* Dokan library support
-* Thread-safety in file API functions
-
 For more information see:
 
 * [How to build from source](https://github.com/libyal/libvhdi/wiki/Building)
 * [Downloads](https://github.com/libyal/libvhdi/releases)
-* [Documentation](https://github.com/libyal/libvhdi/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libvhdi/tree/main/documentation)
 
