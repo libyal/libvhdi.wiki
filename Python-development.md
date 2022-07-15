@@ -25,17 +25,21 @@ Since pyvhdi is a wrapper around libvhdi it does not have a separate version.
 
 # Open file
 
+## Open a file by path
+
 ```
 vhdi_file = pyvhdi.file()
 
 vhdi_file.open("image.vhd")
 
+...
+
 vhdi_file.close()
 ```
 
-The explicit call to vhdi_file.close() is not required.
+The explicit call to vhdi_file.close() is not required. Close only must be called once all operations on the file have been completed.
 
-# Open file using a file-like object
+## Open a file using a file-like object
 
 ```
 file_object = open("image.vhd", "rb")
@@ -44,10 +48,12 @@ vhdi_file = pyvhdi.file()
 
 vhdi_file.open_file_object(file_object)
 
+...
+
 vhdi_file.close()
 ```
 
-The explicit call to vhdi_file.close() is not required.
+The explicit call to vhdi_file.close() is not required. Close only must be called once all operations on the file have been completed and will not close the file-like object itself.
 
 # Examples
 
